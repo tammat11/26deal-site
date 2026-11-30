@@ -83,19 +83,22 @@ export default function CostumeVotePage() {
   }, [paramId]);
 
   const vote = async () => {
-    if (!picked) return;
-    setState('sending');
-    const { data, error } = await supabase.rpc('cast_costume_vote', { p_contest: id, p_participant: picked, p_token: voterToken() });
-    if (error) { setState('vote'); setErr('Не удалось отправить голос. Попробуйте ещё раз.'); return; }
-    if (data === 'ok' || data === 'already_voted') {
-      try { localStorage.setItem(votedKey(id), picked); } catch { /* ignore */ }
-      setState(data === 'ok' ? 'done' : 'already');
-    } else if (data === 'closed') {
-      setState('error'); setErr('Голосование уже закрыто');
-    } else {
-      setState('vote'); setErr('Не удалось отправить голос. Обновите страницу.');
+    if (!picked || state === 'sending') return;
+    // Оптимистично: благодарим сразу, голос уходит в фоне (~0.2 с).
+    const choice = picked;
+    try { localStorage.setItem(votedKey(id), choice); } catch { /* приватный режим */ }
+    setState('done');
+    const { data, error } = await supabase.rpc('cast_costume_vote', { p_contest: id, p_participant: choice, p_token: voterToken() });
+    if (!error && (data === 'ok' || data === 'already_voted')) {
+      if (data === 'already_voted') setState('already');
+      return;
     }
+    try { localStorage.removeItem(votedKey(id)); } catch { /* ignore */ }
+    if (data === 'closed') { setState('error'); setErr('Голосование уже закрыто'); return; }
+    setState('vote');
+    setErr('Голос не отправился — проверьте интернет и нажмите ещё раз.');
   };
+
 
   const winner = results[0];
   const pickedName = people.find(p => p.id === picked)?.name;
