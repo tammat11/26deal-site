@@ -33,6 +33,7 @@ export default function CostumeVotePage() {
   const [picked, setPicked] = useState(null);
   const [state, setState] = useState('loading'); // loading | vote | sending | done | already | closed | error
   const [err, setErr] = useState('');
+  const [myChoice, setMyChoice] = useState(null);
   // Интро-заставка: ~2.6 с, по тапу пропускается; без анимаций при reduced motion.
   const [intro, setIntro] = useState(() => {
     try { return !window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return true; }
@@ -78,6 +79,7 @@ export default function CostumeVotePage() {
       if (c.status !== 'open') { setState('error'); setErr('Голосование ещё не началось'); return; }
       let voted = null;
       try { voted = localStorage.getItem(votedKey(id)); } catch { /* приватный режим */ }
+      if (voted) setMyChoice(voted);
       setState(voted ? 'already' : 'vote');
     })();
   }, [paramId]);
@@ -86,6 +88,7 @@ export default function CostumeVotePage() {
     if (!picked || state === 'sending') return;
     // Оптимистично: благодарим сразу, голос уходит в фоне (~0.2 с).
     const choice = picked;
+    setMyChoice(choice);
     try { localStorage.setItem(votedKey(id), choice); } catch { /* приватный режим */ }
     setState('done');
     const { data, error } = await supabase.rpc('cast_costume_vote', { p_contest: id, p_participant: choice, p_token: voterToken() });
@@ -152,13 +155,35 @@ export default function CostumeVotePage() {
         </div>
       )}
 
-      {(state === 'done' || state === 'already') && (
-        <div className="cv-card cv-center">
-          <div className="cv-check">✓</div>
-          <p className="cv-lead">{state === 'done' ? 'Спасибо, ваш голос учтён' : 'Вы уже проголосовали'}</p>
-          <p className="cv-sub">Победителя объявят после закрытия голосования</p>
-        </div>
-      )}
+      {(state === 'done' || state === 'already') && (() => {
+        const chosen = people.find(p => p.id === myChoice);
+        return (
+          <div className="cv-outro" role="status">
+            <div className="cv-outro-glow" />
+            {Array.from({ length: 18 }).map((_, i) => (
+              <span key={i} className="cv-spark" style={{ left: `${8 + ((i * 53) % 84)}%`, animationDelay: `${0.9 + (i % 6) * 0.35}s`, animationDuration: `${3.2 + (i % 5) * 0.5}s` }} />
+            ))}
+            <div className="cv-outro-inner">
+              <div className="cv-seal">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="56" className="ring" />
+                  <circle cx="60" cy="60" r="50" className="ring2" />
+                </svg>
+                <div className="cv-seal-photo">
+                  {chosen?.photo_url ? <img src={img(chosen.photo_url, 400, 78)} alt="" /> : <span>✦</span>}
+                </div>
+                <div className="cv-seal-check">✓</div>
+              </div>
+              <div className="cv-outro-eyebrow">{state === 'done' ? 'Голос принят' : 'Вы уже голосовали'}</div>
+              <div className="cv-outro-title">Спасибо за ваш голос</div>
+              {chosen && <div className="cv-outro-choice">Ваш выбор · <b>{chosen.name}</b></div>}
+              <div className="cv-intro-rule" style={{ animationDelay: '1.6s' }} />
+              <div className="cv-outro-sub">Победителя объявят после закрытия голосования</div>
+              <a href="/" className="cv-outro-link">На сайт клуба</a>
+            </div>
+          </div>
+        );
+      })()}
 
       {state === 'closed' && (
         <>
@@ -232,7 +257,7 @@ function plural(n) {
 
 const CSS = `
 .cv-page{position:relative;max-width:680px;margin:0 auto;padding:150px 16px 40px;color:#f2f0ec;min-height:100vh}
-.cv-page>*:not(.cv-bg):not(.cv-dock):not(.cv-intro){position:relative;z-index:1}
+.cv-page>*:not(.cv-bg):not(.cv-dock):not(.cv-intro):not(.cv-outro){position:relative;z-index:1}
 .cv-bg{position:absolute;top:0;bottom:-2px;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 22%,rgba(201,179,138,.16),rgba(201,179,138,0) 70%),radial-gradient(120% 90% at 50% 40%,rgba(5,5,5,.35),rgba(5,5,5,.88) 75%),rgba(5,5,5,.45)}
 .cv-head{text-align:center;margin-bottom:28px}
 .cv-logo{width:56px;height:auto;opacity:.9;margin:0 auto 18px;display:block}
@@ -318,11 +343,32 @@ const CSS = `
 .cv-intro-go:hover{background:rgba(201,179,138,.18)}
 @keyframes cvpulse{0%,100%{box-shadow:0 0 0 0 rgba(201,179,138,0)}50%{box-shadow:0 0 0 8px rgba(201,179,138,.08)}}
 @keyframes cvfade{to{opacity:1}}
+.cv-outro{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;background:radial-gradient(80% 60% at 50% 42%,#15120d 0%,#050505 70%);animation:cvfade .5s ease both}
+.cv-outro-glow{position:absolute;width:90vmax;height:90vmax;border-radius:50%;background:radial-gradient(circle,rgba(201,179,138,.2),rgba(201,179,138,0) 55%);animation:cvglow 2.4s ease-out forwards;opacity:0}
+.cv-outro-inner{position:relative;text-align:center;max-width:520px}
+.cv-seal{position:relative;width:148px;height:148px;margin:0 auto}
+.cv-seal svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.cv-seal circle{fill:none;stroke:#c9b38a;stroke-width:1.5;stroke-dasharray:352;stroke-dashoffset:352;animation:cvring 1.2s .2s cubic-bezier(.65,0,.35,1) forwards}
+.cv-seal circle.ring2{stroke:rgba(201,179,138,.35);stroke-width:1;stroke-dasharray:315;stroke-dashoffset:315;animation-delay:.45s}
+@keyframes cvring{to{stroke-dashoffset:0}}
+.cv-seal-photo{position:absolute;inset:18px;border-radius:50%;overflow:hidden;background:#1c1c1d;display:flex;align-items:center;justify-content:center;color:#c9b38a;font-size:30px;opacity:0;transform:scale(.85);animation:cvpopin .7s .9s cubic-bezier(.2,1.2,.4,1) forwards}
+.cv-seal-photo img{width:100%;height:100%;object-fit:cover}
+@keyframes cvpopin{to{opacity:1;transform:none}}
+.cv-seal-check{position:absolute;right:4px;bottom:8px;width:36px;height:36px;border-radius:50%;background:#c9b38a;color:#0e0e0f;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 0 4px #0a0908;transform:scale(0);animation:cvcheck .5s 1.3s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes cvcheck{to{transform:scale(1)}}
+.cv-outro-eyebrow{margin-top:28px;font-size:11px;color:#c9b38a;opacity:0;letter-spacing:1em;animation:cvtrack 1s 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.cv-outro-title{margin-top:12px;font-size:clamp(28px,7vw,44px);line-height:1.1;color:#f2f0ec;opacity:0;filter:blur(8px);animation:cvtitle 1s 1.3s cubic-bezier(.2,.8,.2,1) forwards}
+.cv-outro-choice{margin-top:12px;font-size:13px;letter-spacing:.1em;color:#a3a19c;opacity:0;animation:cvfade .7s 1.6s ease forwards}
+.cv-outro-choice b{color:#f2f0ec;font-weight:400}
+.cv-outro-sub{margin-top:16px;font-size:11px;letter-spacing:.2em;color:#8e8c88;opacity:0;animation:cvfade .7s 1.9s ease forwards}
+.cv-outro-link{display:inline-block;margin-top:30px;padding:12px 26px;border-radius:24px;border:1px solid rgba(201,179,138,.45);color:#f2f0ec;text-decoration:none;font-size:12px;letter-spacing:.18em;opacity:0;animation:cvfade .7s 2.2s ease forwards}
+.cv-spark{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#e9d7ad;box-shadow:0 0 6px rgba(233,215,173,.8);opacity:0;animation-name:cvspark;animation-timing-function:ease-out;animation-iteration-count:infinite}
+@keyframes cvspark{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-85vh)}}
 .cv-intro-count{margin-top:22px;display:flex;align-items:baseline;justify-content:center;gap:12px;opacity:0;animation:cvfade .8s 2.1s ease forwards}
 .cv-intro-count .n{font-size:clamp(30px,7vw,44px);color:#c9b38a;line-height:1;font-variant-numeric:tabular-nums}
 .cv-intro-count .l{font-size:11px;letter-spacing:.24em;color:#a3a19c}
 @keyframes cvtrack{from{opacity:0;letter-spacing:1em}to{opacity:1;letter-spacing:.42em}}
 @keyframes cvtitle{to{opacity:1;filter:blur(0);letter-spacing:.02em}}
 @keyframes cvshine{to{background-position:-50% 0}}
-@media (prefers-reduced-motion: reduce){.cv-tile,.cv-grid.go .cv-tile{animation:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.cv-spark{display:none}.cv-tile,.cv-grid.go .cv-tile{animation:none;opacity:1}}
 `;
