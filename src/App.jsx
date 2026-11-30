@@ -9,6 +9,7 @@ import ApplicationForm from './components/ApplicationForm';
 import EventsMarquee from './components/EventsMarquee';
 import EventsPage from './components/EventsPage';
 import { PrivacyPage, DeleteAccountPage } from './components/LegalPages';
+import CostumeVotePage from './components/CostumeVotePage';
 import { CONTACTS } from './components/ContactsBlock';
 import { stats } from './data/stats';
 import './index.css';
@@ -317,6 +318,7 @@ const AppContent = () => {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/policy" element={<Navigate to="/privacy" replace />} />
         <Route path="/delete-account" element={<DeleteAccountPage />} />
+        <Route path="/costume/:id" element={<CostumeVotePage />} />
         <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>

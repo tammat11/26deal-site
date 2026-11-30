@@ -5,6 +5,7 @@ import {
   UserRound, Users, CalendarDays, Newspaper, Handshake, ChartColumn, Trophy, Coins, ListChecks,
   BookOpen, Lock, Crown, Vote, Compass, KeyRound, Plus, Bell, Crop, Pencil, Trash2, ArrowLeft,
   ImagePlus, Camera, Building2, Pin, MessageSquare,
+  Shirt,
 } from 'lucide-react';
 import { Toggle, Field, Modal, Empty, TagsInput, Ico, PubState } from './admin/ui';
 import { showToast, probeColumns, pickCols, INDUSTRIES, CLUB_ROLES } from './admin/helpers';
@@ -16,6 +17,7 @@ import { PointsRulesTab } from './admin/PointsRulesTab';
 import { GroupsTab } from './admin/GroupsTab';
 import { OnboardingTab } from './admin/OnboardingTab';
 import { ClubVotesTab } from './admin/ClubVotesTab';
+import { CostumeVoteTab } from './admin/CostumeVoteTab';
 import { AttendancePanel } from './admin/AttendancePanel';
 import { EventArchiveEditor } from './admin/EventArchiveEditor';
 import { SurveyAnalytics } from './admin/SurveyAnalytics';
@@ -51,6 +53,7 @@ const TABS = [
   { id: 'internal',        label: 'Закрытый раздел',  icon: Lock },
   { id: 'president',       label: 'Президент',        icon: Crown },
   { id: 'club-votes',      label: 'Голосования',      icon: Vote,         section: 'Управление' },
+  { id: 'costume',         label: 'Лучший костюм',    icon: Shirt },
   { id: 'onboarding',      label: 'Онбординг',        icon: Compass },
   { id: 'access-requests', label: 'Заявки на доступ', icon: KeyRound },
 ];
@@ -2450,6 +2453,7 @@ const Admin = () => {
     groups:          <GroupsTab />,
     onboarding:      <OnboardingTab />,
     'club-votes':    <ClubVotesTab />,
+    'costume':       <CostumeVoteTab />,
     knowledge:       <KnowledgeTab />,
     internal:        <InternalNotesTab />,
     president:       <PresidentTab />,
