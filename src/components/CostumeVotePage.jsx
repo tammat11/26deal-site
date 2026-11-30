@@ -89,8 +89,8 @@ export default function CostumeVotePage() {
   return (
     <main className="cv-page">
       <style>{CSS}</style>
+      <div className="cv-bg" aria-hidden="true" />
       <header className="cv-head">
-        <img src="/logo.png" alt="26 Business Club" className="cv-logo" onError={e => { e.currentTarget.style.display = 'none'; }} />
         <div className="cv-eyebrow">26 Business Club · голосование</div>
         <h1 className="cv-title">{contest?.title || 'Лучший костюм'}</h1>
         <div className="cv-rule" />
@@ -177,14 +177,16 @@ function plural(n) {
 }
 
 const CSS = `
-.cv-page{max-width:680px;margin:0 auto;padding:128px 16px 150px;color:#f2f0ec;min-height:100vh}
+.cv-page{position:relative;max-width:680px;margin:0 auto;padding:150px 16px 150px;color:#f2f0ec;min-height:100vh}
+.cv-page>*:not(.cv-bg){position:relative;z-index:1}
+.cv-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 22%,rgba(201,179,138,.16),rgba(201,179,138,0) 70%),radial-gradient(120% 90% at 50% 40%,rgba(5,5,5,.35),rgba(5,5,5,.88) 75%),rgba(5,5,5,.45)}
 .cv-head{text-align:center;margin-bottom:28px}
 .cv-logo{width:56px;height:auto;opacity:.9;margin:0 auto 18px;display:block}
 .cv-eyebrow{font-size:12px;letter-spacing:.22em;color:#a3a19c}
 .cv-gold{color:#c9b38a}
 .cv-title{font-size:clamp(32px,7vw,48px);line-height:1.1;margin:12px 0 0;font-weight:400}
 .cv-rule{width:56px;height:1px;background:linear-gradient(90deg,transparent,#c9b38a,transparent);margin:22px auto 0}
-.cv-card{background:rgba(12,12,13,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(242,240,236,.12);border-radius:24px;padding:28px 22px;margin-bottom:16px}
+.cv-card{background:linear-gradient(180deg,rgba(242,240,236,.06),rgba(242,240,236,.02));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(201,179,138,.22);box-shadow:0 30px 80px rgba(0,0,0,.45);border-radius:24px;padding:28px 22px;margin-bottom:16px}
 .cv-center{text-align:center;padding:44px 24px}
 .cv-icon{font-size:28px;color:#c9b38a;margin-bottom:14px}
 .cv-check{width:56px;height:56px;border-radius:50%;border:1px solid #c9b38a;color:#c9b38a;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 18px}
