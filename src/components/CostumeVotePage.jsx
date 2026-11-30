@@ -26,7 +26,8 @@ const page = { maxWidth: 640, margin: '0 auto', padding: '120px 16px 140px', col
 const muted = { color: '#a3a19c' };
 
 export default function CostumeVotePage() {
-  const { id } = useParams();
+  const { id: paramId } = useParams();
+  const [id, setId] = useState(paramId || null);
   const [contest, setContest] = useState(null);
   const [people, setPeople] = useState([]);
   const [results, setResults] = useState([]);
@@ -37,8 +38,22 @@ export default function CostumeVotePage() {
   useEffect(() => {
     document.title = 'Голосование — лучший костюм';
     (async () => {
-      const { data: c } = await supabase.from('costume_contests').select('id,title,status').eq('id', id).maybeSingle();
-      if (!c) { setState('error'); setErr('Голосование не найдено'); return; }
+      // /costume без номера — текущее голосование: открытое, иначе последнее закрытое.
+      let c = null;
+      if (paramId) {
+        ({ data: c } = await supabase.from('costume_contests').select('id,title,status').eq('id', paramId).maybeSingle());
+      } else {
+        const { data: list } = await supabase.from('costume_contests').select('id,title,status,created_at')
+          .in('status', ['open', 'closed']).order('created_at', { ascending: false }).limit(10);
+        c = (list || []).find(x => x.status === 'open') || (list || [])[0] || null;
+      }
+      if (!c) {
+        setState('error');
+        setErr(paramId ? 'Голосование не найдено' : 'Голосование скоро начнётся — откройте эту страницу чуть позже.');
+        return;
+      }
+      const id = c.id;
+      setId(id);
       setContest(c);
       const { data: p } = await supabase.from('costume_participants').select('id,name,photo_url').eq('contest_id', id).order('sort_order').order('created_at');
       setPeople(p || []);
@@ -53,7 +68,7 @@ export default function CostumeVotePage() {
       try { voted = localStorage.getItem(votedKey(id)); } catch { /* приватный режим */ }
       setState(voted ? 'already' : 'vote');
     })();
-  }, [id]);
+  }, [paramId]);
 
   const vote = async () => {
     if (!picked) return;

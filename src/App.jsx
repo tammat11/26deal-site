@@ -318,6 +318,8 @@ const AppContent = () => {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/policy" element={<Navigate to="/privacy" replace />} />
         <Route path="/delete-account" element={<DeleteAccountPage />} />
+        <Route path="/costume" element={<CostumeVotePage />} />
+        <Route path="/vote" element={<CostumeVotePage />} />
         <Route path="/costume/:id" element={<CostumeVotePage />} />
         <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
         <Route path="*" element={<Navigate to="/" />} />

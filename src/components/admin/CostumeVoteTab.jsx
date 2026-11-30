@@ -10,7 +10,8 @@ import { showToast } from './helpers';
 // cast_costume_vote / costume_results — миграция costume_vote.
 
 const STATUS = { draft: 'Черновик', open: 'Идёт голосование', closed: 'Закрыто' };
-const voteUrl = id => `${window.location.origin}/costume/${id}`;
+// Один QR на все конкурсы: /costume показывает текущее голосование.
+const voteUrl = () => `${window.location.origin}/costume`;
 
 async function uploadPhoto(file) {
   const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
