@@ -238,14 +238,13 @@ const Footer = () => {
 
       <style>{`
         .site-footer {
-          margin: 0 12px;
+          margin: 0;
           padding-top: 40px;
           border-radius: 28px 28px 0 0;
           background:
             radial-gradient(90% 120% at 50% 0%, rgba(201,179,138,0.07), rgba(201,179,138,0) 60%),
             linear-gradient(180deg, #141215 0%, #0c0b0d 55%, #070608 100%);
-          border: 1px solid rgba(201,179,138,0.14);
-          border-bottom: none;
+          border-top: 1px solid rgba(201,179,138,0.14);
           box-shadow: 0 -20px 60px rgba(0,0,0,0.45);
         }
         .footer-contact-link:hover { color: #fff !important; }
