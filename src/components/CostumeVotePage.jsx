@@ -40,8 +40,10 @@ export default function CostumeVotePage() {
   const [introOut, setIntroOut] = useState(false);
   useEffect(() => {
     if (!intro) return undefined;
-    // Заставка ждёт гостя: уходит только по нажатию.
-    return undefined;
+    // Заставка ждёт гостя: уходит только по нажатию. Пока она открыта — без прокрутки.
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
   }, [intro]);
   const skipIntro = () => { setIntroOut(true); setTimeout(() => setIntro(false), 1100); };
 
@@ -272,7 +274,7 @@ const CSS = `
 .cv-tile{opacity:0}
 .cv-grid.go .cv-tile{animation:cvrise .7s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes cvrise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-.cv-intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.cv-intro{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
 .cv-curtain{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(180deg,#070707,#020202);transition:transform 1s cubic-bezier(.77,0,.18,1)}
 .cv-curtain.left{left:0}
 .cv-curtain.right{right:0}
