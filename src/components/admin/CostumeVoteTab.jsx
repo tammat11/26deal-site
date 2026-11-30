@@ -98,10 +98,10 @@ export const CostumeVoteTab = () => {
 
   return (
     <div>
-      <div className="page-head">
+      <div className="section-head">
         <div>
-          <h1 className="page-title">Лучший костюм</h1>
-          <p className="hint">Гости сканируют QR и голосуют с телефона — один голос с браузера, без регистрации.</p>
+          <div className="section-title">Лучший костюм</div>
+          <div className="section-sub">Гости сканируют QR и голосуют с телефона: один голос с браузера, без регистрации.</div>
         </div>
         <button className="btn btn-gold" onClick={() => { setForm({ title: 'Лучший костюм' }); setModal('contest'); }}>
           <Ico i={Plus} /> Новое голосование
@@ -112,7 +112,8 @@ export const CostumeVoteTab = () => {
         <>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
             {contests.map(c => (
-              <button key={c.id} className={`btn ${current?.id === c.id ? 'btn-gold' : 'btn-outline'}`} onClick={() => setCurrent(c)}>
+              <button key={c.id} className="btn btn-outline" onClick={() => setCurrent(c)}
+                style={current?.id === c.id ? { borderColor: '#c9b38a', color: '#f2f0ec' } : { opacity: 0.7 }}>
                 {c.title} · {STATUS[c.status]}
               </button>
             ))}
@@ -137,7 +138,10 @@ export const CostumeVoteTab = () => {
                   </button>
                 </div>
 
-                <div className="hint" style={{ marginBottom: 10 }}>Голосов: {total}</div>
+                {current.status === 'draft' && !participants.length && (
+                  <div className="hint" style={{ marginBottom: 10 }}>Добавьте участников, затем откройте голосование.</div>
+                )}
+                {participants.length > 0 && <div className="hint" style={{ marginBottom: 10 }}>Голосов: {total}</div>}
                 {participants.length === 0 ? <Empty icon={Shirt} text="Добавьте участников с фото" /> : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {[...participants].sort((a, b) => voteCount(b.id) - voteCount(a.id)).map((p, i) => {
