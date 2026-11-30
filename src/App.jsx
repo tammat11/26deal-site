@@ -8,6 +8,7 @@ import AdmissionSteps from './components/AdmissionSteps';
 import ApplicationForm from './components/ApplicationForm';
 import EventsMarquee from './components/EventsMarquee';
 import EventsPage from './components/EventsPage';
+import { PrivacyPage, DeleteAccountPage } from './components/LegalPages';
 import { CONTACTS } from './components/ContactsBlock';
 import { stats } from './data/stats';
 import './index.css';
@@ -192,7 +193,8 @@ const Footer = () => {
             <Link to="/" style={{ color: '#888', fontSize: '13px', textDecoration: 'none' }}>Главная</Link>
             <Link to="/events" style={{ color: '#888', fontSize: '13px', textDecoration: 'none' }}>Мероприятия</Link>
             <a href="/#apply" style={{ color: '#888', fontSize: '13px', textDecoration: 'none' }}>Вступить</a>
-            <a href="/policy" style={{ color: '#888', fontSize: '13px', textDecoration: 'none' }}>Политика конфиденциальности</a>
+            <a href="/privacy" style={{ color: '#888', fontSize: '13px', textDecoration: 'none' }}>Политика конфиденциальности</a>
+            <a href="/delete-account" style={{ color: '#888', fontSize: '13px', textDecoration: 'none' }}>Удаление аккаунта</a>
           </div>
         </div>
 
@@ -312,6 +314,9 @@ const AppContent = () => {
           </>
         } />
         <Route path="/events" element={<EventsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/policy" element={<Navigate to="/privacy" replace />} />
+        <Route path="/delete-account" element={<DeleteAccountPage />} />
         <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
