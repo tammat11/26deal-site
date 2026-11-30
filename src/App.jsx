@@ -174,23 +174,23 @@ const Footer = () => {
   const location = useLocation();
   if (location.pathname === '/admin') return null;
   return (
-    <footer id="footer-contacts" style={{ paddingTop: '80px', borderTop: '1px solid rgba(255,255,255,0.08)', scrollMarginTop: '120px', background: '#000', position: 'relative', zIndex: 1 }}>
+    <footer id="footer-contacts" className="site-footer" style={{ scrollMarginTop: '120px', position: 'relative', zIndex: 1 }}>
       <div className="container footer-grid" style={{
         display: 'grid',
         gridTemplateColumns: '1.3fr 0.7fr 1.3fr',
-        gap: '40px',
-        paddingBottom: '50px',
+        gap: '32px',
+        paddingBottom: '28px',
       }}>
         <div>
-          <img src="/logo_26_business_club_silver_invert.webp" alt="26 Business Club" style={{ height: '32px', opacity: 0.9, marginBottom: '18px' }} />
+          <img src="/logo_26_business_club_silver_invert.webp" alt="26 Business Club" style={{ height: '28px', opacity: 0.9, marginBottom: '12px' }} />
           <p style={{ color: '#888', fontSize: '13px', lineHeight: 1.6, maxWidth: '320px' }}>
             Сообщество high-impact предпринимателей и лидеров, создающих новую бизнес-культуру.
           </p>
         </div>
 
         <div>
-          <p style={{ color: '#fff', fontSize: '12px', letterSpacing: '0.1em', fontWeight: 600, marginBottom: '16px' }}>НАВИГАЦИЯ</p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <p style={{ color: '#fff', fontSize: '12px', letterSpacing: '0.1em', fontWeight: 600, marginBottom: '12px' }}>НАВИГАЦИЯ</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
             <Link to="/" style={{ color: '#888', fontSize: '13px', textDecoration: 'none' }}>Главная</Link>
             <Link to="/events" style={{ color: '#888', fontSize: '13px', textDecoration: 'none' }}>Мероприятия</Link>
             <a href="/#apply" style={{ color: '#888', fontSize: '13px', textDecoration: 'none' }}>Вступить</a>
@@ -200,8 +200,8 @@ const Footer = () => {
         </div>
 
         <div>
-          <p style={{ color: '#fff', fontSize: '12px', letterSpacing: '0.1em', fontWeight: 600, marginBottom: '16px' }}>КОНТАКТЫ</p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
+          <p style={{ color: '#fff', fontSize: '12px', letterSpacing: '0.1em', fontWeight: 600, marginBottom: '12px' }}>КОНТАКТЫ</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {CONTACTS.map((c, i) => {
               const Icon = c.icon;
               return (
@@ -230,18 +230,29 @@ const Footer = () => {
         </div>
       </div>
 
-      <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-        <div className="container text-center" style={{ padding: '22px 0' }}>
+      <div style={{ borderTop: '1px solid rgba(201,179,138,0.12)' }}>
+        <div className="container text-center" style={{ padding: '14px 0' }}>
           <p style={{ color: '#666', fontSize: '11px', letterSpacing: '0.05em' }}>© 2026 BUSINESS CLUB. ALL RIGHTS RESERVED.</p>
         </div>
       </div>
 
       <style>{`
+        .site-footer {
+          margin: 0 12px;
+          padding-top: 40px;
+          border-radius: 28px 28px 0 0;
+          background:
+            radial-gradient(90% 120% at 50% 0%, rgba(201,179,138,0.07), rgba(201,179,138,0) 60%),
+            linear-gradient(180deg, #141215 0%, #0c0b0d 55%, #070608 100%);
+          border: 1px solid rgba(201,179,138,0.14);
+          border-bottom: none;
+          box-shadow: 0 -20px 60px rgba(0,0,0,0.45);
+        }
         .footer-contact-link:hover { color: #fff !important; }
         @media (max-width: 768px) {
           .footer-grid {
             grid-template-columns: 1fr !important;
-            gap: 32px !important;
+            gap: 24px !important;
             text-align: center;
           }
           .footer-grid > div:first-child img { margin-left: auto; margin-right: auto; }

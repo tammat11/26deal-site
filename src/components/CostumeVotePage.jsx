@@ -40,11 +40,11 @@ export default function CostumeVotePage() {
   const [introOut, setIntroOut] = useState(false);
   useEffect(() => {
     if (!intro) return undefined;
-    const t1 = setTimeout(() => setIntroOut(true), 2300);
-    const t2 = setTimeout(() => setIntro(false), 3000);
+    const t1 = setTimeout(() => setIntroOut(true), 3000);
+    const t2 = setTimeout(() => setIntro(false), 4100);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [intro]);
-  const skipIntro = () => { setIntroOut(true); setTimeout(() => setIntro(false), 600); };
+  const skipIntro = () => { setIntroOut(true); setTimeout(() => setIntro(false), 1100); };
 
   useEffect(() => {
     document.title = 'Голосование — лучший костюм';
@@ -105,12 +105,23 @@ export default function CostumeVotePage() {
       <div className="cv-bg" aria-hidden="true" />
       {intro && (
         <div className={`cv-intro${introOut ? ' out' : ''}`} onClick={skipIntro} role="presentation">
+          <div className="cv-curtain left" />
+          <div className="cv-curtain right" />
           <div className="cv-intro-glow" />
-          <div className="cv-intro-line top" />
-          <img src="/logo_26_business_club_silver_invert.webp" alt="" className="cv-intro-logo" />
-          <div className="cv-intro-eyebrow">26 Business Club представляет</div>
-          <div className="cv-intro-title">{contest?.title || 'Лучший костюм'}</div>
-          <div className="cv-intro-line bottom" />
+          <div className="cv-intro-stage">
+            <div className="cv-frame" aria-hidden="true">
+              <i className="t" /><i className="r" /><i className="b" /><i className="l" />
+            </div>
+            <div className="cv-frame inner" aria-hidden="true">
+              <i className="t" /><i className="r" /><i className="b" /><i className="l" />
+            </div>
+            <span className="cv-corner tl" /><span className="cv-corner tr" /><span className="cv-corner bl" /><span className="cv-corner br" />
+            <img src="/logo_26_business_club_silver_invert.webp" alt="" className="cv-intro-logo" />
+            <div className="cv-intro-eyebrow">Номинация</div>
+            <div className="cv-intro-title">{contest?.title || 'Лучший костюм'}</div>
+            <div className="cv-intro-rule" />
+            <div className="cv-intro-sub">26 Business Club · голосование гостей</div>
+          </div>
           <div className="cv-intro-skip">коснитесь, чтобы пропустить</div>
         </div>
       )}
@@ -171,7 +182,7 @@ export default function CostumeVotePage() {
             {people.map((p, i) => {
               const on = picked === p.id;
               return (
-                <button key={p.id} type="button" className={`cv-tile${on ? ' on' : ''}`} style={{ animationDelay: `${(intro ? 2.5 : 0.1) + i * 0.07}s` }} onClick={() => { setPicked(p.id); setErr(''); }}>
+                <button key={p.id} type="button" className={`cv-tile${on ? ' on' : ''}`} style={{ animationDelay: `${(intro ? 3.4 : 0.1) + i * 0.08}s` }} onClick={() => { setPicked(p.id); setErr(''); }}>
                   <div className="cv-photo">
                     {p.photo_url ? <img src={img(p.photo_url, 600, 75)} alt={p.name} decoding="async" /> : <span>{(p.name || '?').slice(0, 1)}</span>}
                     {on && <div className="cv-badge">✓</div>}
@@ -246,19 +257,46 @@ const CSS = `
 @keyframes cvspin{to{transform:rotate(360deg)}}
 .cv-tile{opacity:0;animation:cvrise .7s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes cvrise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-.cv-intro{position:fixed;inset:0;z-index:200;background:#030303;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;transition:opacity .7s ease,transform .9s cubic-bezier(.7,0,.2,1)}
-.cv-intro.out{opacity:0;transform:translateY(-4%) scale(1.03);pointer-events:none}
-.cv-intro-glow{position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:radial-gradient(circle,rgba(201,179,138,.22),rgba(201,179,138,0) 55%);animation:cvglow 2.6s ease-out forwards;opacity:0}
-@keyframes cvglow{0%{opacity:0;transform:scale(.4)}60%{opacity:1}100%{opacity:.7;transform:scale(1)}}
-.cv-intro-line{width:0;height:1px;background:linear-gradient(90deg,transparent,#c9b38a,transparent);animation:cvline 1.2s .2s cubic-bezier(.2,.8,.2,1) forwards;position:relative}
-.cv-intro-line.top{margin-bottom:28px}.cv-intro-line.bottom{margin-top:26px;animation-delay:.9s}
-@keyframes cvline{to{width:min(320px,70vw)}}
-.cv-intro-logo{width:64px;opacity:0;animation:cvfade .9s .45s ease forwards;position:relative}
-.cv-intro-eyebrow{margin-top:18px;font-size:11px;letter-spacing:.5em;color:#a3a19c;opacity:0;animation:cvtrack 1.1s .7s cubic-bezier(.2,.8,.2,1) forwards;position:relative}
-.cv-intro-title{margin-top:14px;font-size:clamp(34px,9vw,64px);line-height:1.05;color:#f2f0ec;opacity:0;filter:blur(10px);letter-spacing:.3em;animation:cvtitle 1.3s .95s cubic-bezier(.2,.8,.2,1) forwards;position:relative}
-.cv-intro-skip{position:absolute;bottom:28px;font-size:10px;letter-spacing:.3em;color:#6f6d69;opacity:0;animation:cvfade .6s 1.6s ease forwards}
+.cv-intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer;overflow:hidden}
+.cv-curtain{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(180deg,#070707,#020202);transition:transform 1s cubic-bezier(.77,0,.18,1)}
+.cv-curtain.left{left:0}
+.cv-curtain.right{right:0}
+.cv-intro.out .cv-curtain.left{transform:translateX(-101%)}
+.cv-intro.out .cv-curtain.right{transform:translateX(101%)}
+.cv-intro-glow{position:absolute;width:110vmax;height:110vmax;border-radius:50%;background:radial-gradient(circle,rgba(201,179,138,.18),rgba(201,179,138,0) 55%);opacity:0;animation:cvglow 2.8s ease-out forwards;transition:opacity .5s}
+.cv-intro.out .cv-intro-glow{opacity:0!important}
+@keyframes cvglow{0%{opacity:0;transform:scale(.5)}60%{opacity:1}100%{opacity:.75;transform:scale(1)}}
+.cv-intro-stage{position:relative;width:min(560px,88vw);padding:clamp(34px,7vw,56px) clamp(22px,5vw,48px);text-align:center;transition:opacity .45s ease,transform .6s ease}
+.cv-intro.out .cv-intro-stage,.cv-intro.out .cv-intro-skip{opacity:0;transform:scale(.97)}
+.cv-frame{position:absolute;inset:0}
+.cv-frame.inner{inset:8px}
+.cv-frame i{position:absolute;background:#c9b38a}
+.cv-frame.inner i{background:rgba(201,179,138,.35)}
+.cv-frame .t,.cv-frame .b{left:0;right:0;height:1px;transform:scaleX(0)}
+.cv-frame .l,.cv-frame .r{top:0;bottom:0;width:1px;transform:scaleY(0)}
+.cv-frame .t{top:0;transform-origin:left;animation:cvsx .7s .15s cubic-bezier(.65,0,.35,1) forwards}
+.cv-frame .r{right:0;transform-origin:top;animation:cvsy .55s .8s cubic-bezier(.65,0,.35,1) forwards}
+.cv-frame .b{bottom:0;transform-origin:right;animation:cvsx .7s .15s cubic-bezier(.65,0,.35,1) forwards}
+.cv-frame .l{left:0;transform-origin:bottom;animation:cvsy .55s .8s cubic-bezier(.65,0,.35,1) forwards}
+.cv-frame.inner i{animation-delay:.45s}.cv-frame.inner .r,.cv-frame.inner .l{animation-delay:1.05s}
+@keyframes cvsx{to{transform:scaleX(1)}}
+@keyframes cvsy{to{transform:scaleY(1)}}
+.cv-corner{position:absolute;width:9px;height:9px;background:#c9b38a;transform:rotate(45deg) scale(0);animation:cvpop .5s 1.35s cubic-bezier(.2,1.4,.4,1) forwards}
+.cv-corner.tl{top:-4px;left:-4px}.cv-corner.tr{top:-4px;right:-4px}.cv-corner.bl{bottom:-4px;left:-4px}.cv-corner.br{bottom:-4px;right:-4px}
+@keyframes cvpop{to{transform:rotate(45deg) scale(1)}}
+.cv-intro-logo{width:52px;opacity:0;animation:cvfade .8s .5s ease forwards}
+.cv-intro-eyebrow{margin-top:16px;font-size:11px;color:#c9b38a;opacity:0;letter-spacing:1em;animation:cvtrack 1.1s .75s cubic-bezier(.2,.8,.2,1) forwards}
+.cv-intro-title{margin-top:14px;font-size:clamp(32px,8vw,60px);line-height:1.05;opacity:0;filter:blur(10px);letter-spacing:.3em;
+  background:linear-gradient(100deg,#f2f0ec 0%,#f2f0ec 40%,#e9d7ad 50%,#f2f0ec 60%,#f2f0ec 100%);background-size:250% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:cvtitle 1.2s 1s cubic-bezier(.2,.8,.2,1) forwards,cvshine 1.4s 2s ease-in-out forwards}
+.cv-intro-rule{width:0;height:1px;margin:20px auto 0;background:linear-gradient(90deg,transparent,#c9b38a,transparent);animation:cvrule 1s 1.5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cvrule{to{width:120px}}
+.cv-intro-sub{margin-top:14px;font-size:11px;letter-spacing:.24em;color:#a3a19c;opacity:0;animation:cvfade .8s 1.8s ease forwards}
+.cv-intro-skip{position:absolute;bottom:26px;font-size:10px;letter-spacing:.3em;color:#6f6d69;opacity:0;animation:cvfade .6s 2s ease forwards;transition:opacity .4s}
 @keyframes cvfade{to{opacity:1}}
-@keyframes cvtrack{from{opacity:0;letter-spacing:1em}to{opacity:1;letter-spacing:.22em}}
+@keyframes cvtrack{from{opacity:0;letter-spacing:1em}to{opacity:1;letter-spacing:.42em}}
 @keyframes cvtitle{to{opacity:1;filter:blur(0);letter-spacing:.02em}}
+@keyframes cvshine{to{background-position:-50% 0}}
 @media (prefers-reduced-motion: reduce){.cv-tile{animation:none;opacity:1}}
 `;
