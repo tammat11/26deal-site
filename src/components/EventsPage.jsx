@@ -45,7 +45,7 @@ const EventsPage = () => {
             background: '#050505',
             minHeight: '100vh',
             padding: '120px 0 100px 0',
-            backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 50%), url("/bg-silk-v3.png")',
+            backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 50%), url("/bg-silk-v3.webp")',
             backgroundSize: '100% 100%, cover',
             backgroundPosition: 'top center',
             backgroundRepeat: 'no-repeat',

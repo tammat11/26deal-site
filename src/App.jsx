@@ -61,7 +61,7 @@ const Navbar = () => {
         justifyContent: 'center',
         gap: scrolled ? '60px' : '80px',
       }}>
-        <img src="/logo_26_business_club_silver_invert.png" alt="26 Logo" style={{
+        <img src="/logo_26_business_club_silver_invert.webp" alt="26 Logo" style={{
           height: scrolled ? '28px' : '38px',
           opacity: 0.9,
           flexShrink: 0,
@@ -113,7 +113,7 @@ const Hero = () => (
   }}>
     <div className="hero-logo-container reveal-entry-logo" style={{ position: 'relative', zIndex: 1, marginBottom: '0px' }}>
       <img
-        src="/logo_26_business_club_silver_invert.png"
+        src="/logo_26_business_club_silver_invert.webp"
         alt="26 Business Club"
         style={{
           filter: 'drop-shadow(0 0 30px rgba(255,255,255,0.2))',
@@ -174,7 +174,7 @@ const Footer = () => {
   const location = useLocation();
   if (location.pathname === '/admin') return null;
   return (
-    <footer id="footer-contacts" style={{ paddingTop: '80px', borderTop: '1px solid rgba(255,255,255,0.1)', scrollMarginTop: '120px' }}>
+    <footer id="footer-contacts" style={{ paddingTop: '80px', borderTop: '1px solid rgba(255,255,255,0.08)', scrollMarginTop: '120px', background: '#000', position: 'relative', zIndex: 1 }}>
       <div className="container footer-grid" style={{
         display: 'grid',
         gridTemplateColumns: '1.3fr 0.7fr 1.3fr',
@@ -182,7 +182,7 @@ const Footer = () => {
         paddingBottom: '50px',
       }}>
         <div>
-          <img src="/logo_26_business_club_silver_invert.png" alt="26 Business Club" style={{ height: '32px', opacity: 0.9, marginBottom: '18px' }} />
+          <img src="/logo_26_business_club_silver_invert.webp" alt="26 Business Club" style={{ height: '32px', opacity: 0.9, marginBottom: '18px' }} />
           <p style={{ color: '#888', fontSize: '13px', lineHeight: 1.6, maxWidth: '320px' }}>
             Сообщество high-impact предпринимателей и лидеров, создающих новую бизнес-культуру.
           </p>

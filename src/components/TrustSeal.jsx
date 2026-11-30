@@ -69,7 +69,7 @@ const TrustSeal = () => {
                                 justifyContent: 'center',
                                 overflow: 'hidden'
                             }}>
-                                <img src="/logo_26_business_club_silver_invert.png" alt="26 Logo" style={{
+                                <img src="/logo_26_business_club_silver_invert.webp" alt="26 Logo" style={{
                                     width: '120px',
                                     filter: 'drop-shadow(0 0 15px rgba(255,255,255,0.5))'
                                 }} />

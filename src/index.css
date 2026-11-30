@@ -1,22 +1,25 @@
 @font-face {
   font-family: 'Trajan Pro 3';
-  src: url('/fonts/TrajanPro3-Regular.otf') format('opentype');
+  src: url('/fonts/TrajanPro3-Regular.woff2') format('woff2'), url('/fonts/TrajanPro3-Regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Trajan Pro 3';
-  src: url('/fonts/Trajan Pro 3 SemiBold.otf') format('opentype');
+  src: url('/fonts/TrajanPro3-SemiBold.woff2') format('woff2'), url('/fonts/Trajan Pro 3 SemiBold.otf') format('opentype');
   font-weight: 600;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Trajan Pro 3';
-  src: url('/fonts/TrajanPro3-Bold.otf') format('opentype');
+  src: url('/fonts/TrajanPro3-Bold.woff2') format('woff2'), url('/fonts/TrajanPro3-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
 }
 
 :root {
@@ -50,7 +53,7 @@ body {
   background-image:
     radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
     radial-gradient(circle at 0% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
-    url('/bg-scroll.png');
+    url('/bg-scroll.webp');
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -207,7 +210,7 @@ a {
   background: #050505;
   background-image:
     linear-gradient(to bottom, #050505 0%, rgba(5, 5, 5, 0) 300px),
-    url('/bg-silk-v3.png');
+    url('/bg-silk-v3.webp');
   background-size: cover;
   background-position: top center;
   background-repeat: no-repeat;
