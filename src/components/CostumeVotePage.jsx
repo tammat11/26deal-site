@@ -179,7 +179,7 @@ function plural(n) {
 const CSS = `
 .cv-page{position:relative;max-width:680px;margin:0 auto;padding:150px 16px 150px;color:#f2f0ec;min-height:100vh}
 .cv-page>*:not(.cv-bg){position:relative;z-index:1}
-.cv-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 22%,rgba(201,179,138,.16),rgba(201,179,138,0) 70%),radial-gradient(120% 90% at 50% 40%,rgba(5,5,5,.35),rgba(5,5,5,.88) 75%),rgba(5,5,5,.45)}
+.cv-bg{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);background:radial-gradient(60% 45% at 50% 22%,rgba(201,179,138,.16),rgba(201,179,138,0) 70%),radial-gradient(120% 90% at 50% 40%,rgba(5,5,5,.35),rgba(5,5,5,.88) 75%),rgba(5,5,5,.45)}
 .cv-head{text-align:center;margin-bottom:28px}
 .cv-logo{width:56px;height:auto;opacity:.9;margin:0 auto 18px;display:block}
 .cv-eyebrow{font-size:12px;letter-spacing:.22em;color:#a3a19c}
