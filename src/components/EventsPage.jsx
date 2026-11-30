@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { img } from '../lib/img';
 import { supabase } from '../supabase';
 
 const EventsPage = () => {
@@ -81,7 +82,7 @@ const EventsPage = () => {
                         }}>
                             {event.photo && (
                                 <div style={{ width: '100%', height: '260px', overflow: 'hidden', position: 'relative' }}>
-                                    <img src={event.photo} alt={event.title}
+                                    <img src={img(event.photo, 600, 75)} alt={event.title} loading="lazy" decoding="async"
                                         style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                     <div style={{
                                         position: 'absolute', bottom: 0, left: 0,

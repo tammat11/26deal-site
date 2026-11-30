@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { img } from '../lib/img';
 import { useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
@@ -118,7 +119,7 @@ export default function CostumeVotePage() {
           {winner && Number(winner.votes) > 0 && (
             <div className="cv-card cv-center cv-winner">
               <div className="cv-eyebrow cv-gold">Победитель</div>
-              {winner.photo_url && <img src={winner.photo_url} alt={winner.name} className="cv-winner-photo" />}
+              {winner.photo_url && <img src={img(winner.photo_url, 600, 75)} alt={winner.name} className="cv-winner-photo" />}
               <div className="cv-winner-name">{winner.name}</div>
               <div className="cv-sub">{winner.votes} {plural(Number(winner.votes))}</div>
             </div>
@@ -149,7 +150,7 @@ export default function CostumeVotePage() {
               return (
                 <button key={p.id} type="button" className={`cv-tile${on ? ' on' : ''}`} onClick={() => { setPicked(p.id); setErr(''); }}>
                   <div className="cv-photo">
-                    {p.photo_url ? <img src={p.photo_url} alt={p.name} /> : <span>{(p.name || '?').slice(0, 1)}</span>}
+                    {p.photo_url ? <img src={img(p.photo_url, 600, 75)} alt={p.name} decoding="async" /> : <span>{(p.name || '?').slice(0, 1)}</span>}
                     {on && <div className="cv-badge">✓</div>}
                   </div>
                   <div className="cv-name">{p.name}</div>
@@ -178,7 +179,7 @@ function plural(n) {
 
 const CSS = `
 .cv-page{position:relative;max-width:680px;margin:0 auto;padding:150px 16px 150px;color:#f2f0ec;min-height:100vh}
-.cv-page>*:not(.cv-bg){position:relative;z-index:1}
+.cv-page>*:not(.cv-bg):not(.cv-dock){position:relative;z-index:1}
 .cv-bg{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);background:radial-gradient(60% 45% at 50% 22%,rgba(201,179,138,.16),rgba(201,179,138,0) 70%),radial-gradient(120% 90% at 50% 40%,rgba(5,5,5,.35),rgba(5,5,5,.88) 75%),rgba(5,5,5,.45)}
 .cv-head{text-align:center;margin-bottom:28px}
 .cv-logo{width:56px;height:auto;opacity:.9;margin:0 auto 18px;display:block}
@@ -204,9 +205,10 @@ const CSS = `
 .cv-badge{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#c9b38a;color:#0e0e0f;display:flex;align-items:center;justify-content:center;font-size:15px}
 .cv-name{text-align:center;font-size:14px;line-height:1.35;padding:12px 4px 6px}
 .cv-err{color:#e5866f;text-align:center;margin-top:18px}
-.cv-dock{position:fixed;left:0;right:0;bottom:0;padding:14px 16px 22px;background:linear-gradient(transparent,rgba(5,5,5,.92) 40%);z-index:20}
+.cv-dock{position:fixed;left:0;right:0;bottom:0;padding:24px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.75));z-index:50;pointer-events:none}
+.cv-dock .cv-btn{pointer-events:auto}
 .cv-btn{display:block;width:100%;max-width:520px;margin:0 auto;height:56px;border-radius:28px;border:1px solid rgba(242,240,236,.2);font-family:inherit;font-size:15px;letter-spacing:.08em;cursor:pointer;background:#f2f0ec;color:#0e0e0f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 20px}
-.cv-btn:disabled{background:rgba(38,38,39,.85);color:#8e8c88;cursor:default}
+.cv-btn:disabled{background:rgba(30,30,31,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#8e8c88;cursor:default}
 .cv-winner-photo{width:min(240px,70%);aspect-ratio:3/4;object-fit:cover;border-radius:18px;margin:18px auto 0;display:block;border:1px solid rgba(201,179,138,.5)}
 .cv-winner-name{font-size:28px;margin-top:16px}
 .cv-row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(242,240,236,.08)}

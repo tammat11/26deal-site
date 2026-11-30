@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { Plus, Shirt, Trash2, Download, Copy, Play, Square, RefreshCw } from 'lucide-react';
 import { Modal, Field, Empty, Ico } from './ui';
 import { showToast } from './helpers';
+import { warmImage } from '../../lib/warmImage';
 
 // Голосование за лучший костюм (ТЗ): гость сканирует QR → /costume/<id>,
 // выбирает участника, 1 голос с браузера. Таблицы costume_* и RPC
@@ -18,7 +19,9 @@ async function uploadPhoto(file) {
   const path = `costume/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const { error } = await supabase.storage.from('media').upload(path, file, { upsert: true });
   if (error) throw error;
-  return supabase.storage.from('media').getPublicUrl(path).data.publicUrl;
+  const url = supabase.storage.from('media').getPublicUrl(path).data.publicUrl;
+  warmImage(url);
+  return url;
 }
 
 export const CostumeVoteTab = () => {

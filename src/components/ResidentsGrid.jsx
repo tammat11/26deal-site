@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { img } from '../lib/img';
 import { supabase } from '../lib/supabase';
 import KineticTitle from './KineticTitle';
 
@@ -72,7 +73,7 @@ const ResidentsGrid = () => {
                     >
                         <div style={{ flex: '1 1 300px', maxWidth: '400px' }}>
                             <img
-                                src={president.photo}
+                                src={img(president.photo, 1000, 75)}
                                 alt={president.name}
                                 style={{
                                     width: '100%',
@@ -120,7 +121,9 @@ const ResidentsGrid = () => {
                         const CardContent = (
                             <div className="resident-card-portrait" style={{ cursor: resident.website ? 'pointer' : 'default' }}>
                                 <img
-                                    src={resident.photo}
+                                    src={img(resident.photo, 400, 78)}
+                                    loading="lazy"
+                                    decoding="async"
                                     alt={resident.name}
                                     className="resident-placeholder"
                                     style={{
