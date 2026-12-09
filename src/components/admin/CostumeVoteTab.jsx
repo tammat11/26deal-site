@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { supabase } from '../../lib/supabase';
-import { Plus, Shirt, Trash2, Download, Copy, Play, Square, RefreshCw } from 'lucide-react';
+import { Plus, Shirt, Trash2, Download, Copy, Play, Square, RefreshCw, Pencil } from 'lucide-react';
 import { Modal, Field, Empty, Ico } from './ui';
 import { showToast } from './helpers';
 import { warmImage } from '../../lib/warmImage';
@@ -75,10 +75,14 @@ export const CostumeVoteTab = () => {
         setCurrent(data);
       } else {
         if (!form.name?.trim()) throw new Error('Введите имя участника');
-        const photo_url = file ? await uploadPhoto(file) : null;
-        const { error } = await supabase.from('costume_participants').insert({
-          contest_id: current.id, name: form.name.trim(), photo_url, sort_order: participants.length + 1,
-        });
+        const photo_url = file ? await uploadPhoto(file) : (form.photo_url || null);
+        // form.id — редактирование: имя и фото меняются, голоса остаются.
+        const { error } = form.id
+          ? await supabase.from('costume_participants')
+              .update({ name: form.name.trim(), photo_url }).eq('id', form.id)
+          : await supabase.from('costume_participants').insert({
+              contest_id: current.id, name: form.name.trim(), photo_url, sort_order: participants.length + 1,
+            });
         if (error) throw error;
         loadCurrent(current);
       }
@@ -162,6 +166,10 @@ export const CostumeVoteTab = () => {
                             </div>
                           </div>
                           <div style={{ width: 40, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{v}</div>
+                          <button className="btn btn-outline" title="Изменить имя или фото"
+                            onClick={() => { setForm({ id: p.id, name: p.name, photo_url: p.photo_url }); setFile(null); setModal('participant'); }}>
+                            <Ico i={Pencil} />
+                          </button>
                           <button className="btn btn-outline" title="Удалить" onClick={() => removeParticipant(p)}><Ico i={Trash2} /></button>
                         </div>
                       );
@@ -191,9 +199,15 @@ export const CostumeVoteTab = () => {
         </Modal>
       )}
       {modal === 'participant' && (
-        <Modal title="Участник" onClose={() => setModal(null)} onSave={save} saving={saving} saveLabel="Добавить">
+        <Modal title={form.id ? 'Изменить участника' : 'Участник'} onClose={() => setModal(null)} onSave={save} saving={saving} saveLabel={form.id ? 'Сохранить' : 'Добавить'}>
           <Field label="Имя *"><input type="text" value={form.name || ''} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Айгерим и Арман" /></Field>
-          <Field label="Фото в костюме"><input type="file" accept="image/*" onChange={e => setFile(e.target.files[0] || null)} /></Field>
+          {form.id && form.photo_url && !file && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+              <img src={form.photo_url} alt="" style={{ width: 64, height: 64, borderRadius: 10, objectFit: 'cover' }} />
+              <span className="hint">Текущее фото. Выберите файл ниже, чтобы заменить.</span>
+            </div>
+          )}
+          <Field label={form.id ? 'Новое фото' : 'Фото в костюме'}><input type="file" accept="image/*" onChange={e => setFile(e.target.files[0] || null)} /></Field>
         </Modal>
       )}
     </div>
