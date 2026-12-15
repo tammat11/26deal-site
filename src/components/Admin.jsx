@@ -18,6 +18,7 @@ import { GroupsTab } from './admin/GroupsTab';
 import { OnboardingTab } from './admin/OnboardingTab';
 import { ClubVotesTab } from './admin/ClubVotesTab';
 import { CostumeVoteTab } from './admin/CostumeVoteTab';
+import { FeedbackTab } from './admin/FeedbackTab';
 import { AttendancePanel } from './admin/AttendancePanel';
 import { EventArchiveEditor } from './admin/EventArchiveEditor';
 import { SurveyAnalytics } from './admin/SurveyAnalytics';
@@ -56,6 +57,7 @@ const TABS = [
   { id: 'costume',         label: 'Лучший костюм',    icon: Shirt },
   { id: 'onboarding',      label: 'Онбординг',        icon: Compass },
   { id: 'access-requests', label: 'Заявки на доступ', icon: KeyRound },
+  { id: 'feedback',        label: 'Обратная связь',   icon: MessageSquare },
 ];
 
 const PARTNER_CATS = [
@@ -2458,6 +2460,7 @@ const Admin = () => {
     internal:        <InternalNotesTab />,
     president:       <PresidentTab />,
     'access-requests': <AccessRequestsTab />,
+    feedback:        <FeedbackTab />,
   };
 
   return (
